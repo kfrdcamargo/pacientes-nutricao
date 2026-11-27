@@ -1,104 +1,258 @@
+<%
+const frutas = [
+  { emoji: '🍊', nome: 'Laranja', tag: 'Vitamina C', texto: 'Boa fonte de vitamina C. Comer a fruta inteira, e não só o suco, mantém as fibras.' },
+  { emoji: '🥕', nome: 'Cenoura', tag: 'Betacaroteno', texto: 'O betacaroteno que dá a cor laranja é convertido pelo corpo em vitamina A.' },
+  { emoji: '🥑', nome: 'Abacate', tag: 'Gorduras boas', texto: 'Tem gorduras monoinsaturadas e fibras. É calórico, então o tamanho da porção importa.' },
+  { emoji: '🍎', nome: 'Maçã', tag: 'Fibras', texto: 'Suas fibras, como a pectina, estão na polpa e na casca.' },
+  { emoji: '🥦', nome: 'Brócolis', tag: 'Vitaminas C e K', texto: 'Fonte de vitaminas C e K e de fibras. Cozinhar por pouco tempo ajuda a preservar a vitamina C.' },
+  { emoji: '🍌', nome: 'Banana', tag: 'Potássio', texto: 'Fonte de potássio, mineral importante para os músculos e para o equilíbrio de líquidos do corpo.' },
+  { emoji: '🥬', nome: 'Espinafre', tag: 'Folato', texto: 'Rico em folato (vitamina B9) e em vitamina K.' },
+  { emoji: '🍅', nome: 'Tomate', tag: 'Licopeno', texto: 'Botanicamente, é uma fruta. O licopeno é mais bem absorvido quando o tomate é cozido.' }
+];
+%>
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= title %></title>
+    <title>NutriVida</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
   </head>
   <body>
-    <h1>Cadastro de pacientes</h1>
+    <aside class="lateral">
+      <button type="button" class="icone" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="redes">
+        <button type="button" class="icone" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="icone" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+        </button>
+        <button type="button" class="icone" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </button>
+      </div>
+    </aside>
 
-    <nav class="abas">
-      <button type="button" class="aba ativa" data-aba="novo">Novo paciente</button>
-      <button type="button" class="aba" data-aba="pacientes">Pacientes (<%= pacientes.length %>)</button>
-    </nav>
+    <div class="conteudo">
+      <header class="topo">
+        <div class="logo-txt">NUTRI<b>VIDA</b></div>
+        <nav class="menu-topo">
+          <button type="button" class="item ativo" data-aba="inicio">Início</button>
+          <button type="button" class="item" data-aba="novo">Novo paciente</button>
+          <button type="button" class="item" data-aba="pacientes">Pacientes</button>
+          <button type="button" class="item" data-aba="frutas">Frutas e verduras</button>
+          <button type="button" class="item" data-aba="sobre">Sobre</button>
+        </nav>
+        <span class="idioma">PT ⌄</span>
+      </header>
 
-    <section id="aba-novo" class="painel">
-      <h2>Novo paciente</h2>
-      <form action="/itens" method="POST">
-        <label>Nome completo
-          <input type="text" name="nome" required>
-        </label>
-        <label>Gênero
-          <select name="genero" required>
-            <option value="">Selecione</option>
-            <option>Feminino</option>
-            <option>Masculino</option>
-            <option>Outro</option>
-          </select>
-        </label>
-        <label>Data de nascimento
-          <input type="date" name="data_nascimento" required>
-        </label>
-        <label>CPF
-          <input type="text" name="cpf" maxlength="14" placeholder="000.000.000-00" required>
-        </label>
-        <label>Telefone
-          <input type="text" name="telefone" maxlength="15" placeholder="(14) 99999-9999" required>
-        </label>
-        <label>E-mail
-          <input type="email" name="email" required>
-        </label>
-        <button type="submit">Salvar paciente</button>
-      </form>
-    </section>
+      <main>
+        <!-- INÍCIO -->
+        <section id="aba-inicio" class="painel">
+          <div class="hero">
+            <span class="contagem">● <%= pacientes.length %> pacientes cadastrados</span>
+            <button type="button" class="seta esq" data-h="-1" aria-label="Anterior">‹</button>
+            <div class="hero-visual">
+              <span id="h-fundo" class="fundo-txt"></span>
+              <span id="h-emoji" class="grande"></span>
+            </div>
+            <div class="hero-texto">
+              <h1><span id="h-nome"></span> <em id="h-tag"></em></h1>
+              <small>CURIOSIDADE</small>
+              <p id="h-texto"></p>
+              <button type="button" class="cta" data-ir="novo">Cadastrar paciente</button>
+            </div>
+            <button type="button" class="seta dir" data-h="1" aria-label="Próximo">›</button>
+            <div class="sublinks">
+              <button type="button" class="sub ativo">+ Benefícios</button>
+              <button type="button" class="sub">+ Dicas</button>
+              <button type="button" class="sub">+ Porções</button>
+              <button type="button" class="sub">+ Receitas</button>
+            </div>
+            <div class="faixa">
+              <button type="button" class="faixa-btn" id="h-ant" data-h="-1">‹ <span></span></button>
+              <div class="dots" id="h-dots"></div>
+              <button type="button" class="faixa-btn" id="h-prox" data-h="1"><span></span> ›</button>
+            </div>
+          </div>
+        </section>
 
-    <section id="aba-pacientes" class="painel" hidden>
-      <h2>Pacientes cadastrados</h2>
-      <% if (pacientes.length === 0) { %>
-        <p>Nenhum paciente cadastrado ainda.</p>
-      <% } else { %>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nome</th>
-              <th>Gênero</th>
-              <th>Nascimento</th>
-              <th>CPF</th>
-              <th>Telefone</th>
-              <th>E-mail</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% pacientes.forEach(function (p) { %>
-              <tr>
-                <td><%= p.id %></td>
-                <td><%= p.nome %></td>
-                <td><%= p.genero %></td>
-                <td><%= new Date(p.data_nascimento).toLocaleDateString('pt-BR') %></td>
-                <td><%= p.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') %></td>
-                <td><%= p.telefone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3') %></td>
-                <td><%= p.email %></td>
-                <td>
-                  <a class="btn-editar" href="/itens/<%= p.id %>/editar">Editar</a>
-                  <form class="form-acao" action="/itens/<%= p.id %>/excluir" method="POST"
-                        onsubmit="return confirm('Excluir este paciente?');">
-                    <button type="submit" class="btn-excluir">Excluir</button>
-                  </form>
-                </td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      <% } %>
-    </section>
+        <!-- NOVO PACIENTE -->
+        <section id="aba-novo" class="painel" hidden>
+          <h2 class="titulo">Novo paciente</h2>
+          <div class="vidro">
+            <form class="formulario" action="/itens" method="POST">
+              <label class="largo">Nome completo
+                <input type="text" name="nome" required>
+              </label>
+              <label>Gênero
+                <select name="genero" required>
+                  <option value="">Selecione</option>
+                  <option>Feminino</option>
+                  <option>Masculino</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+              <label>Data de nascimento
+                <input type="date" name="data_nascimento" required>
+              </label>
+              <label>CPF
+                <input type="text" name="cpf" maxlength="14" placeholder="000.000.000-00" required>
+              </label>
+              <label>Telefone
+                <input type="text" name="telefone" maxlength="15" placeholder="(14) 99999-9999" required>
+              </label>
+              <label class="largo">E-mail
+                <input type="email" name="email" required>
+              </label>
+              <div class="acoes largo">
+                <button type="submit" class="btn">Salvar paciente</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PACIENTES -->
+        <section id="aba-pacientes" class="painel" hidden>
+          <h2 class="titulo">Pacientes cadastrados</h2>
+          <div class="vidro">
+            <% if (pacientes.length === 0) { %>
+              <p class="vazio">Nenhum paciente cadastrado ainda.</p>
+            <% } else { %>
+              <div class="tabela-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Nome</th><th>Gênero</th><th>Nascimento</th>
+                      <th>CPF</th><th>Telefone</th><th>E-mail</th><th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% pacientes.forEach(function (p) { %>
+                      <tr>
+                        <td><%= p.id %></td>
+                        <td><%= p.nome %></td>
+                        <td><%= p.genero %></td>
+                        <td><%= new Date(p.data_nascimento).toLocaleDateString('pt-BR') %></td>
+                        <td><%= p.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') %></td>
+                        <td><%= p.telefone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3') %></td>
+                        <td><%= p.email %></td>
+                        <td>
+                          <a class="btn-editar" href="/itens/<%= p.id %>/editar">Editar</a>
+                          <form class="form-acao" action="/itens/<%= p.id %>/excluir" method="POST"
+                                onsubmit="return confirm('Excluir este paciente?');">
+                            <button type="submit" class="btn-excluir">Excluir</button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            <% } %>
+          </div>
+        </section>
+
+        <!-- FRUTAS E VERDURAS -->
+        <section id="aba-frutas" class="painel" hidden>
+          <h2 class="titulo">Frutas e verduras</h2>
+          <div class="galeria">
+            <button type="button" class="seta esq" data-g="-1" aria-label="Anterior">‹</button>
+            <article class="gcard lado" id="g0"></article>
+            <article class="gcard centro" id="g1"></article>
+            <article class="gcard lado" id="g2"></article>
+            <button type="button" class="seta dir" data-g="1" aria-label="Próximo">›</button>
+          </div>
+          <p class="toque">Use as setas para ver mais</p>
+          <p class="nota">Curiosidades gerais. Para valores exatos de nutrientes, consulte a Tabela Brasileira de Composição de Alimentos (TACO, da Universidade Estadual de Campinas).</p>
+        </section>
+
+        <!-- SOBRE -->
+        <section id="aba-sobre" class="painel" hidden>
+          <div class="banner">
+            <h1>NUTRIVIDA</h1>
+            <span class="banner-emojis" aria-hidden="true">🥕🍊🥑🍎🥦</span>
+          </div>
+          <div class="sobre-grade">
+            <div class="sobre-texto">
+              <h2>Sobre</h2>
+              <p>O NutriVida é um sistema web acadêmico para nutricionistas cadastrarem e acompanharem seus pacientes. Foi desenvolvido com Node.js e Express, com páginas EJS (Embedded JavaScript templates, modelos de página que misturam código e HTML), e guarda os dados em um banco MySQL.</p>
+              <p>O cadastro permite incluir, consultar, editar e excluir pacientes. As áreas de frutas e verduras e de informações do projeto trazem conteúdo para consulta, e o menu lateral, os ícones de redes sociais e o seletor de idioma são apenas ilustrativos.</p>
+            </div>
+            <aside class="vidro">
+              <h3>Integrantes</h3>
+              <ul>
+                <li>João Victor Soares Barbosa</li>
+                <li>Karen Fernanda Ramos de Camargo</li>
+                <li>Mateus Henrique Gonçalves Toniatto</li>
+              </ul>
+              <h3>Tecnologias</h3>
+              <p>Node.js · Express · EJS · MySQL (pacote mysql2)</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script>
+      var abas = ['inicio', 'novo', 'pacientes', 'frutas', 'sobre'];
+      var frutas = <%- JSON.stringify(frutas) %>;
+      var h = 0, g = 0;
+      function $(s) { return document.querySelector(s); }
+      function ciclo(k) { return (k + frutas.length) % frutas.length; }
+      function desenharHero() {
+        var f = frutas[h];
+        $('#h-fundo').textContent = f.nome;
+        $('#h-emoji').textContent = f.emoji;
+        $('#h-nome').textContent = f.nome;
+        $('#h-tag').textContent = f.tag;
+        $('#h-texto').textContent = f.texto;
+        $('#h-ant span').textContent = frutas[ciclo(h - 1)].nome;
+        $('#h-prox span').textContent = frutas[ciclo(h + 1)].nome;
+        document.querySelectorAll('#h-dots i').forEach(function (d, k) {
+          d.classList.toggle('on', k === h);
+        });
+      }
+
+      function desenharGaleria() {
+        [-1, 0, 1].forEach(function (d, k) {
+          var f = frutas[ciclo(g + d)];
+          $('#g' + k).innerHTML = '<span class="e">' + f.emoji + '</span><h3>' + f.nome +
+            '</h3><span class="tag">' + f.tag + '</span><p>' + f.texto + '</p>';
+        });
+      }
+
       function mostrarAba(nome) {
+        if (abas.indexOf(nome) === -1) nome = 'inicio';
         document.querySelectorAll('.painel').forEach(function (p) {
           p.hidden = p.id !== 'aba-' + nome;
         });
-        document.querySelectorAll('.aba').forEach(function (b) {
-          b.classList.toggle('ativa', b.dataset.aba === nome);
+        document.querySelectorAll('.item').forEach(function (b) {
+          b.classList.toggle('ativo', b.dataset.aba === nome);
         });
+        history.replaceState(null, '', '#' + nome);
+        window.scrollTo(0, 0);
       }
-      document.querySelectorAll('.aba').forEach(function (b) {
-        b.addEventListener('click', function () { mostrarAba(b.dataset.aba); });
+
+      document.addEventListener('click', function (ev) {
+        var el = ev.target.closest('[data-aba],[data-ir],[data-h],[data-g]');
+        if (!el) return;
+        if (el.dataset.h) { h = ciclo(h + Number(el.dataset.h)); desenharHero(); }
+        else if (el.dataset.g) { g = ciclo(g + Number(el.dataset.g)); desenharGaleria(); }
+        else mostrarAba(el.dataset.aba || el.dataset.ir);
       });
-      if (location.hash === '#pacientes') mostrarAba('pacientes');
+
+      frutas.forEach(function () { $('#h-dots').appendChild(document.createElement('i')); });
+      desenharHero();
+      desenharGaleria();
+      mostrarAba(location.hash.slice(1));
+
+      setInterval(function () {
+        if (!$('#aba-inicio').hidden) { h = ciclo(h + 1); desenharHero(); }
+      }, 6000);
     </script>
   </body>
 </html>

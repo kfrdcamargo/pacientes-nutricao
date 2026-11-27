@@ -3,41 +3,65 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= title %></title>
+    <title>Editar paciente</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
   </head>
   <body>
-    <h1>Cadastro de pacientes</h1>
-    <h2>Editar paciente #<%= p.id %></h2>
+    <aside class="lateral">
+      <span class="icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </span>
+    </aside>
 
-    <form action="/itens/<%= p.id %>/editar" method="POST">
-      <label>Nome completo
-        <input type="text" name="nome" value="<%= p.nome %>" required>
-      </label>
-      <label>Gênero
-        <select name="genero" required>
-          <option <%= p.genero === 'Feminino' ? 'selected' : '' %>>Feminino</option>
-          <option <%= p.genero === 'Masculino' ? 'selected' : '' %>>Masculino</option>
-          <option <%= p.genero === 'Outro' ? 'selected' : '' %>>Outro</option>
-        </select>
-      </label>
-      <label>Data de nascimento
-        <input type="date" name="data_nascimento"
-               value="<%= new Date(p.data_nascimento).toLocaleDateString('sv-SE') %>" required>
-      </label>
-      <label>CPF
-        <input type="text" name="cpf" maxlength="14"
-               value="<%= p.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') %>" required>
-      </label>
-      <label>Telefone
-        <input type="text" name="telefone" maxlength="15"
-               value="<%= p.telefone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3') %>" required>
-      </label>
-      <label>E-mail
-        <input type="email" name="email" value="<%= p.email %>" required>
-      </label>
-      <button type="submit">Salvar alterações</button>
-      <a class="btn-link" href="/#pacientes">Cancelar</a>
-    </form>
+    <div class="conteudo">
+      <header class="topo">
+        <div class="logo-txt">NUTRI<b>VIDA</b></div>
+        <nav class="menu-topo">
+          <a class="item" href="/#inicio">Início</a>
+          <a class="item" href="/#novo">Novo paciente</a>
+          <a class="item" href="/#pacientes">Pacientes</a>
+          <a class="item" href="/#frutas">Frutas e verduras</a>
+          <a class="item" href="/#sobre">Sobre</a>
+        </nav>
+        <span class="idioma">PT ⌄</span>
+      </header>
+
+      <main>
+        <h2 class="titulo">Editar paciente #<%= p.id %></h2>
+        <div class="vidro">
+          <form class="formulario" action="/itens/<%= p.id %>/editar" method="POST">
+            <label class="largo">Nome completo
+              <input type="text" name="nome" value="<%= p.nome %>" required>
+            </label>
+            <label>Gênero
+              <select name="genero" required>
+                <option <%= p.genero === 'Feminino' ? 'selected' : '' %>>Feminino</option>
+                <option <%= p.genero === 'Masculino' ? 'selected' : '' %>>Masculino</option>
+                <option <%= p.genero === 'Outro' ? 'selected' : '' %>>Outro</option>
+              </select>
+            </label>
+            <label>Data de nascimento
+              <input type="date" name="data_nascimento"
+                     value="<%= new Date(p.data_nascimento).toLocaleDateString('sv-SE') %>" required>
+            </label>
+            <label>CPF
+              <input type="text" name="cpf" maxlength="14"
+                     value="<%= p.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') %>" required>
+            </label>
+            <label>Telefone
+              <input type="text" name="telefone" maxlength="15"
+                     value="<%= p.telefone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3') %>" required>
+            </label>
+            <label class="largo">E-mail
+              <input type="email" name="email" value="<%= p.email %>" required>
+            </label>
+            <div class="acoes largo">
+              <button type="submit" class="btn">Salvar alterações</button>
+              <a class="btn-link" href="/#pacientes">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
